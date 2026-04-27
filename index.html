@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khitan Care</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:linear-gradient(#a1c4fd,#c2e9fb);
+}
+
+.container{
+  max-width:420px;
+  margin:auto;
+  padding:20px;
+}
+
+.header{
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  cursor:pointer;
+}
+
+.hidden{display:none}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:15px;
+  margin-top:10px;
+  background:#ffafcc;
+}
+
+/* leaflet */
+.zoom{
+  overflow:auto;
+  max-height:500px;
+  text-align:center;
+}
+
+.zoom img{
+  width:100%;
+  transition:0.3s;
+}
+
+/* zoom control */
+.zoom-btn{
+  display:flex;
+  gap:10px;
+}
+
+.zoom-btn button{
+  flex:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="container" id="home">
+  <div class="header">🚀 Khitan Care</div>
+
+  <div class="card" onclick="openPage('step')">📘 Panduan</div>
+  <div class="card" onclick="openPage('checklist')">📋 Checklist</div>
+  <div class="card" onclick="openPage('video')">🎥 Video</div>
+  <div class="card" onclick="openPage('leaflet')">📄 Leaflet</div>
+</div>
+
+<!-- STEP -->
+<div class="container hidden" id="step">
+  <div class="card">
+    <h3 id="title"></h3>
+    <p id="desc"></p>
+
+    <button onclick="next()">➡️ Lanjut</button>
+    <button onclick="openPage('home')">⬅️ Kembali</button>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="container hidden" id="checklist">
+  <div class="card">
+    <h3>Checklist</h3>
+
+    <label><input type="checkbox"> Cuci tangan</label><br>
+    <label><input type="checkbox"> Semprot antiseptik</label><br>
+    <label><input type="checkbox"> Kompres betadine</label><br>
+    <label><input type="checkbox"> Oles salep</label>
+
+    <button onclick="openPage('home')">⬅️ Kembali</button>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<div class="container hidden" id="video">
+  <div class="card">
+    <h3>🎥 Video Edukasi</h3>
+
+    <iframe width="100%" height="200"
+      src="https://www.youtube.com/embed/VIDEO_ID">
+    </iframe>
+
+    <button onclick="openPage('home')">⬅️ Kembali</button>
+  </div>
+</div>
+
+<!-- LEAFLET -->
+<div class="container hidden" id="leaflet">
+  <div class="card">
+
+    <h3>📄 Leaflet Edukasi</h3>
+    <p style="font-size:13px; color:#555;">
+      🔍 Gunakan tombol untuk zoom
+    </p>
+
+    <div class="zoom">
+      <img id="img"
+      src="file:///C:/Users/lenovo/OneDrive/Documents/khitan-care/img/leaflet-full.jpg.jpeg">
+    </div>
+
+    <!-- tombol zoom -->
+    <div class="zoom-btn">
+      <button onclick="zoomIn()">➕ Zoom In</button>
+      <button onclick="zoomOut()">➖ Zoom Out</button>
+    </div>
+
+    <button onclick="openPage('home')">⬅️ Kembali</button>
+
+  </div>
+</div>
+
+<script>
+let i=0;
+
+const step=[
+  {t:"Cuci Tangan",d:"Cuci tangan sebelum menyentuh luka"},
+  {t:"Semprot Antiseptik",d:"Semprot antiseptik pada luka"},
+  {t:"Kompres Betadine",d:"Kompres 3-5 menit"},
+  {t:"Oles Salep",d:"Oleskan merata"}
+];
+
+function openPage(id){
+  document.querySelectorAll('.container').forEach(e=>e.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function next(){
+  if(i<step.length){
+    document.getElementById('title').innerText=step[i].t;
+    document.getElementById('desc').innerText=step[i].d;
+    i++;
+  }else{
+    i=0;
+    openPage('home');
+  }
+}
+
+/* zoom */
+let scale = 1;
+
+function zoomIn(){
+  scale += 0.5;
+  document.getElementById("img").style.transform = "scale(" + scale + ")";
+}
+
+function zoomOut(){
+  scale = Math.max(1, scale - 0.5);
+  document.getElementById("img").style.transform = "scale(" + scale + ")";
+}
+</script>
+
+</body>
+</html>
